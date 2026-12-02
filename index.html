@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amélioration du Serveur Discord</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #313338;
+            color: #dbdee1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background-color: #2b2d31;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 480px;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin-top: 0;
+            text-align: center;
+        }
+        p {
+            text-align: center;
+            color: #b5bac1;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #f2f3f5;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 6px;
+            background-color: #1e1f22;
+            color: #ffffff;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: 2px solid #5865f2;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #5865f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #4752c4;
+        }
+        .success {
+            display: none;
+            background-color: #23a559;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>💡 Boîte à idées Discord</h1>
+    <p>Propose tes idées pour améliorer notre serveur !</p>
+
+    <form id="ideaForm">
+        <label for="pseudo">Ton pseudo Discord</label>
+        <input type="text" id="pseudo" placeholder="Ex: Tr0ll-game" required>
+
+        <label for="categorie">Catégorie</label>
+        <select id="categorie">
+            <option value="Salons / Rôles">Nouveaux salons ou rôles</option>
+            <option value="Bots / Jeux">Bots ou mini-jeux</option>
+            <option value="Événements">Événements / Tournois</option>
+            <option value="Autre">Autre suggestion</option>
+        </select>
+
+        <label for="idee">Ton idée détaillée</label>
+        <textarea id="idee" rows="4" placeholder="Explique ton idée ici..." required></textarea>
+
+        <button type="submit">Envoyer la suggestion</button>
+    </form>
+
+    <div class="success" id="successMsg">
+        ✅ Merci ! Ta suggestion a bien été prise en compte.
+    </div>
+</div>
+
+<script>
+    document.getElementById('ideaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('successMsg').style.display = 'block';
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
