@@ -3,123 +3,340 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amélioration du Serveur Discord</title>
+    <title>Espace Communauté & Modération</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #313338;
-            color: #dbdee1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        :root {
+            --bg-gradient: linear-gradient(135deg, #090a1a 0%, #1a0b2e 50%, #2d134d 100%);
+            --card-bg: rgba(20, 18, 42, 0.8);
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-glow: rgba(139, 92, 246, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
             padding: 20px;
+            line-height: 1.6;
         }
-        .card {
-            background-color: #2b2d31;
-            padding: 30px;
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Réseaux Sociaux */
+        .socials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
             border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            width: 100%;
-            max-width: 480px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
         }
-        h1 {
-            color: #ffffff;
-            font-size: 24px;
-            margin-top: 0;
-            text-align: center;
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+            border-color: var(--accent-purple);
         }
-        p {
-            text-align: center;
-            color: #b5bac1;
-            font-size: 14px;
-            margin-bottom: 25px;
+
+        .discord:hover { border-color: #5865F2; box-shadow: 0 5px 20px rgba(88, 101, 242, 0.4); }
+        .youtube:hover { border-color: #FF0000; box-shadow: 0 5px 20px rgba(255, 0, 0, 0.4); }
+        .instagram:hover { border-color: #E1306C; box-shadow: 0 5px 20px rgba(225, 48, 108, 0.4); }
+        .tiktok:hover { border-color: #00f2fe; box-shadow: 0 5px 20px rgba(0, 242, 254, 0.4); }
+
+        /* Section Boîte à idées / Fils privés */
+        .panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
         }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .panel h2 {
+            font-size: 1.4rem;
+            color: #c084fc;
+        }
+
+        .badge-private {
+            background: rgba(139, 92, 246, 0.2);
+            color: #c084fc;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #8b5cf6;
+        }
+
+        /* Formulaire */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            color: #f2f3f5;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
         }
-        input, select, textarea {
+
+        input, textarea, select {
             width: 100%;
             padding: 12px;
-            margin-bottom: 20px;
-            border: none;
-            border-radius: 6px;
-            background-color: #1e1f22;
-            color: #ffffff;
-            font-size: 14px;
-            box-sizing: border-box;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(10, 10, 25, 0.8);
+            color: white;
+            font-size: 1rem;
         }
-        input:focus, select:focus, textarea:focus {
-            outline: 2px solid #5865f2;
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
         }
-        button {
-            width: 100%;
-            padding: 14px;
-            background-color: #5865f2;
+
+        button.btn-primary {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
             color: white;
             border: none;
-            border-radius: 6px;
-            font-size: 16px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.2s;
+            transition: opacity 0.2s;
+            width: 100%;
         }
-        button:hover {
-            background-color: #4752c4;
+
+        button.btn-primary:hover {
+            opacity: 0.9;
         }
-        .success {
-            display: none;
-            background-color: #23a559;
+
+        /* Liste des fils de discussion */
+        .thread-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .thread-card {
+            background: rgba(12, 12, 28, 0.9);
+            border-left: 4px solid var(--accent-blue);
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .thread-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .thread-title {
+            font-size: 1.15rem;
+            font-weight: bold;
             color: white;
-            padding: 12px;
+            margin-bottom: 6px;
+        }
+
+        .thread-content {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+        }
+
+        .reply-box {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .reply-item {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 8px 12px;
             border-radius: 6px;
-            text-align: center;
-            margin-top: 15px;
-            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .reply-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .reply-form input {
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+
+        .reply-form button {
+            padding: 8px 15px;
+            background: var(--accent-purple);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modo-bar {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .btn-modo {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-modo.active {
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .btn-delete {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+            padding: 2px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 10px;
         }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <h1>💡 Boîte à idées Discord</h1>
-    <p>Propose tes idées pour améliorer notre serveur !</p>
-
-    <form id="ideaForm">
-        <label for="pseudo">Ton pseudo Discord</label>
-        <input type="text" id="pseudo" placeholder="Ex: Tr0ll-game" required>
-
-        <label for="categorie">Catégorie</label>
-        <select id="categorie">
-            <option value="Salons / Rôles">Nouveaux salons ou rôles</option>
-            <option value="Bots / Jeux">Bots ou mini-jeux</option>
-            <option value="Événements">Événements / Tournois</option>
-            <option value="Autre">Autre suggestion</option>
-        </select>
-
-        <label for="idee">Ton idée détaillée</label>
-        <textarea id="idee" rows="4" placeholder="Explique ton idée ici..." required></textarea>
-
-        <button type="submit">Envoyer la suggestion</button>
-    </form>
-
-    <div class="success" id="successMsg">
-        ✅ Merci ! Ta suggestion a bien été prise en compte.
+<div class="container">
+    <!-- Barre Mode Staff -->
+    <div class="modo-bar">
+        <button id="modoToggle" class="btn-modo" onclick="toggleModo()">🔒 Accès Staff / Modo</button>
     </div>
-</div>
 
-<script>
-    document.getElementById('ideaForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        document.getElementById('successMsg').style.display = 'block';
-        this.reset();
-    });
-</script>
+    <!-- En-tête -->
+    <header>
+        <h1>NOM DE TON SERVEUR</h1>
+        <p>Espace communautaire, réseaux officiels & propositions d'amélioration</p>
+    </header>
 
-</body>
-</html>
+    <!-- Liens Réseaux Sociaux -->
+    <section class="socials-grid">
+        <a href="https://discord.gg" target="_blank" class="social-btn discord">
+            💬 Discord
+        </a>
+        <a href="https://youtube.com" target="_blank" class="social-btn youtube">
+            ▶️ YouTube
+        </a>
+        <a href="https://instagram.com" target="_blank" class="social-btn instagram">
+            📸 Instagram
+        </a>
+        <a href="https://tiktok.com" target="_blank" class="social-btn tiktok">
+            🎵 TikTok
+        </a>
+    </section>
+
+    <!-- Création d'un fil privé -->
+    <section class="panel">
+        <div class="panel-header">
+            <h2>💡 Proposer une idée ou ouvrir un fil</h2>
+            <span class="badge-private">🔒 Visible par le Staff</span>
+        </div>
+
+        <form id="threadForm">
+            <div class="form-group">
+                <label for="author">Ton pseudo Discord</label>
+                <input type="text" id="author" placeholder="Ex: Tr0ll-game" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Catégorie</label>
+                <select id="category">
+                    <option value="💡 Idée & Amélioration">💡 Idée & Amélioration</option>
+                    <option value="🛠️ Bug / Problème">🛠️ Bug / Problème</option>
+                    <option value="🎉 Événement">🎉 Événement</option>
+                    <option value="📩 Contact Staff">📩 Contact Staff</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="title">Titre de ton fil</label>
+                <input type="text" id="title" placeholder="Ex: Ajouter un salon mini-jeux" required>
+            </div>
+
+            <div class="form-group">
+                <label for="content">Description détaillée</label>
+                <textarea id="content" rows="4" placeholder="Explique ta proposition ou ta demande..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Envoyer la proposition</button>
+        </form>
+    </section>
+
+    <!-- Liste des fils ouverts -->
+    <section class="panel">
+        <div class="panel-header">
